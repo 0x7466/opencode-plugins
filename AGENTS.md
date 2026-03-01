@@ -27,7 +27,30 @@ This directory is for developing OpenCode plugins.
 
 Run typecheck to verify the plugin:
 ```bash
-bun run typecheck
+npm run typecheck
+```
+
+## Environment Variables
+
+If your plugin uses environment variables, create a `.env.example` file in the plugin directory documenting them.
+
+## Type Checking
+
+This repo uses TypeScript for type checking. The `@opencode-ai/plugin` package provides types for the Plugin interface. Key patterns:
+
+- Use the generic `event` hook to handle multiple event types
+- Access event data via `event.properties` with the appropriate type guard
+- Check `event.type` to narrow the event type and get proper typing
+
+Example:
+```typescript
+return {
+  event: async ({ event }) => {
+    if (event.type === "session.idle") {
+      // event.properties.sessionID is typed
+    }
+  },
+}
 ```
 
 ## Reference

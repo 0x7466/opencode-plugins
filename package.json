@@ -1,0 +1,12 @@
+{
+  "name": "opencode-plugins",
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.0",
+    "@types/node": "^22.0.0",
+    "@opencode-ai/plugin": "1.2.15"
+  }
+}
